@@ -172,7 +172,8 @@ ares_status_t ares_send_nolock(ares_channel_t *channel, ares_server_t *server,
     }
   }
 
-  /* RFC 1035 section 4.1.1 limits the query ID to 16 bits. */
+  /* RFC 1035 section 4.1.1 gives the query ID 16 bits.  Once every ID is held
+   * by an outstanding query, generate_unique_qid() would never return. */
   if (ares_htable_szvp_num_keys(channel->queries_by_qid) >= 65536) {
     ares_free(qcache_key);
     callback(arg, ARES_ENOMEM, 0, NULL);

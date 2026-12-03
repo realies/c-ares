@@ -5678,7 +5678,7 @@ class ServerRecoveryMultiMockTest
 TEST_P(ServerRecoveryMultiMockTest, ProbeAfterQueryIdExhaustion)
 {
   if (GetParam().second) {
-    GTEST_SKIP() << "UDP send failure is synchronous.";
+    GTEST_SKIP() << "Saturation relies on the UDP send override.";
   }
 
   const size_t             max_queries = 65536;
